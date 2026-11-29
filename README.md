@@ -2,6 +2,12 @@
 
 ### Trust Layer for AI-Generated Code
 
+[![Agent Evaluation](https://img.shields.io/badge/Layer-Agent_Evaluation-a855f7?style=for-the-badge)](https://github.com/raulrodriguezmesia-blip/eros-ai)
+[![EROS AI](https://img.shields.io/badge/Project-EROS_AI-4a1e5f?style=for-the-badge)](https://github.com/raulrodriguezmesia-blip/eros-ai)
+
+> **Layer 5 of 5** in [Governance for Agentic Systems](https://github.com/raulrodriguezmesia-blip/raulrodriguezmesia-blip#governance-for-agentic-systems)  
+> *Decision → Action → Memory → Constitution → **Evaluation***
+
 **Transforming AI-generated code from a matter of trust into a matter of evidence.**
 
 EROS AI is an **Autonomous Engineering Governance Platform** that analyzes, governs, remediates, and validates AI-generated code through multi-agent orchestration, contextual risk intelligence, runtime governance, and sandbox-verified remediation.
@@ -93,32 +99,43 @@ POST /flags/deep_ast_analysis?value=true
 
 ## Architecture
 
-```
-Code Input
-    │
-    ▼
-Multi-Agent Orchestrator
-    │
-    ├───────────────┬───────────────┐
-    ▼               ▼               ▼
-Security        Quality         Compliance
-Guardian        Inspector       Enforcer
-    │               │               │
-    └───────────────┼───────────────┘
-                    ▼
-         Contextual Risk Intelligence
-                    │
-                    ▼
-         Feature Flag Governance
-                    │
-                    ▼
-         Validated Remediation
-                    │
-                    ▼
-         Reasoning Trace → Evidence & Auditability
+```mermaid
+flowchart TB
+    subgraph EVAL["🎯 Agent Evaluation (EROS AI)"]
+        MAO[Multi-Agent Orchestrator]
+        SG[Security Guardian]
+        QI[Quality Inspector]
+        CE[Compliance Enforcer]
+        RG[Remediation Generator]
+        CRI[Contextual Risk Intelligence]
+        FFG[Feature Flag Governance]
+        VR[Validated Remediation]
+        RT[Reasoning Trace]
+    end
+
+    Input[Code Input] --> MAO
+    MAO --> SG
+    MAO --> QI
+    MAO --> CE
+    MAO --> RG
+    SG --> CRI
+    QI --> CRI
+    CE --> CRI
+    RG --> CRI
+    CRI --> FFG
+    FFG --> VR
+    VR --> RT
+    RT --> Evidence[Audit Trail<br/>JSON / Mermaid / OTLP / Jaeger]
+
+    classDef eval fill:#4a1e5f,stroke:#a855f7,stroke-width:2px,color:#fff
+    classDef input fill:#5f4a1e,stroke:#f59e0b,stroke-width:2px,color:#fff
+    class MAO,SG,QI,CE,RG,CRI,FFG,VR,RT eval
+    class Input input
 ```
 
-**Core components:**
+---
+
+## Tech Stack
 - **FastAPI + Uvicorn** — API gateway, WebSocket support
 - **Microsoft Foundry IQ** — Enterprise LLM gateway, circuit breaker, token budget
 - **Feature Flag Provider** — Env vars + runtime overrides, zero-dependency
